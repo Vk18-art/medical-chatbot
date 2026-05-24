@@ -1,0 +1,219 @@
+/* CSS Variables for a Curated Dark/Neon Theme */
+:root {
+    --bg-dark: #0d0f14;
+    --bg-glass: rgba(18, 22, 32, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --glow-color: rgba(56, 189, 248, 0.15); /* Sky blue glow */
+    --accent-blue: #0ea5e9;
+    --accent-teal: #14b8a6;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --warning-red: #ef4444;
+    --warning-glow: rgba(239, 68, 68, 0.15);
+}
+
+/* Custom styling for the disclaimer section */
+.disclaimer-card {
+    background: rgba(239, 68, 68, 0.05) !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+    box-shadow: 0 8px 32px 0 rgba(239, 68, 68, 0.05) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.disclaimer-card:hover {
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    box-shadow: 0 8px 32px 0 rgba(239, 68, 68, 0.1) !important;
+}
+
+.disclaimer-title {
+    color: var(--warning-red);
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.disclaimer-text {
+    color: #fca5a5;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Header UI Elements */
+.header-container {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.header-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-weight: 800;
+    background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.header-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Glassmorphism Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background-color: #0b0d11 !important;
+    border-right: 1px solid var(--border-glass) !important;
+}
+
+section[data-testid="stSidebar"] .sidebar-content {
+    background-color: transparent !important;
+}
+
+/* Styling custom chat containers */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.chat-bubble {
+    padding: 16px 20px;
+    border-radius: 16px;
+    max-width: 85%;
+    line-height: 1.6;
+    font-size: 1rem;
+    animation: slideUp 0.4s ease-out;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.chat-bubble-user {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    align-self: flex-end;
+    color: #f1f5f9;
+    border-top-right-radius: 4px;
+}
+
+.chat-bubble-bot {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 8px 32px 0 var(--glow-color);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-self: flex-start;
+    color: var(--text-primary);
+    border-top-left-radius: 4px;
+}
+
+.chat-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chat-meta-user {
+    justify-content: flex-end;
+}
+
+/* Styling native Streamlit elements to fit the theme */
+.stTextInput>div>div>input {
+    background-color: var(--bg-glass) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    font-size: 1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.stTextInput>div>div>input:focus {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 10px var(--glow-color) !important;
+}
+
+/* Quick response tags */
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.symptom-tag {
+    background: rgba(14, 165, 233, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.symptom-tag:hover {
+    background: rgba(14, 165, 233, 0.2);
+    border-color: #38bdf8;
+    transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tables in Bot responses styling */
+.bot-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.9rem;
+}
+
+.bot-table th {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--accent-blue);
+    text-align: left;
+    padding: 10px;
+    border-bottom: 2px solid var(--border-glass);
+}
+
+.bot-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-glass);
+    color: #e2e8f0;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 2.2rem;
+    }
+    .chat-bubble {
+        max-width: 95%;
+    }
+}
